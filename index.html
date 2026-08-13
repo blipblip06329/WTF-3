@@ -1,0 +1,238 @@
+<html lang="en"><head><script>const lwRoot=document,lwObserver=new MutationObserver(function(t,e){for(const e of t)if("childList"===e.type)for(const t of e.addedNodes){if(!t.tagName)continue;let e=t.getElementsByTagName("a");for(const t of e){let e=t.getAttribute("target");if(t.getAttribute("download")&&e&&-1!==e.indexOf("blank")&&!t.getAttribute("data-absolute-url")){t.setAttribute("data-absolute-url","true");let e=t.getAttribute("href"),o=e;"/"!==e.charAt(0)&&-1===e.indexOf("http")&&-1===e.indexOf("://")&&(o="https://skevos.approv.es/"+e);let r=new window.URL(o).search.length?"&":"?";t.setAttribute("href",e+r+"downloadable=true")}}let o=t.getElementsByTagName("img");for(const t in o)if(o[t].src&&o[t].closest(".kern.slide")&&"anonymous"!==o[t].getAttribute("crossOrigin")){const e=o[t].src;o[t].setAttribute("crossOrigin","anonymous"),o[t].src=null,o[t].src=e}}});lwRoot&&lwObserver.observe(lwRoot,{attributes:!1,childList:!0,subtree:!0});</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pathology Flashcards</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f4f0; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 2rem 1rem; color: #1a1a1a; }
+  .container { width: 100%; max-width: 680px; }
+  h1 { font-size: 20px; font-weight: 600; margin-bottom: 0.25rem; color: #1a1a1a; }
+  .subtitle { font-size: 14px; color: #6b6b6b; margin-bottom: 1.5rem; }
+  .progress-bar { height: 5px; background: #e0ddd6; border-radius: 3px; margin-bottom: 1.5rem; }
+  .progress-fill { height: 100%; border-radius: 3px; background: #1D9E75; transition: width 0.4s; }
+  .meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+  .tag { font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 600; letter-spacing: 0.03em; }
+  .counter { font-size: 13px; color: #6b6b6b; }
+  .card { min-height: 220px; border-radius: 12px; border: 1px solid #e0ddd6; background: #fff; padding: 1.5rem 1.75rem; cursor: pointer; display: flex; flex-direction: column; justify-content: center; transition: border-color 0.2s, box-shadow 0.2s; position: relative; }
+  .card:hover { border-color: #b0ada6; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .card-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9b9790; margin-bottom: 0.75rem; }
+  .card-question { font-size: 17px; line-height: 1.55; color: #1a1a1a; font-weight: 500; }
+  .card-answer { font-size: 15px; line-height: 1.65; color: #4a4a4a; margin-top: 1rem; border-top: 1px solid #f0ede8; padding-top: 1rem; }
+  .card-answer b { color: #1a1a1a; font-weight: 600; }
+  .flip-hint { position: absolute; bottom: 14px; right: 16px; font-size: 12px; color: #b0ada6; }
+  .controls { display: flex; gap: 10px; margin-top: 1rem; }
+  .btn { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #d0cdc6; background: transparent; font-size: 14px; cursor: pointer; color: #1a1a1a; transition: background 0.15s; font-family: inherit; }
+  .btn:hover { background: #f0ede8; }
+  .btn.correct { border-color: #1D9E75; color: #0F6E56; background: #f0fdf8; }
+  .btn.correct:hover { background: #dcfaf0; }
+  .btn.incorrect { border-color: #D85A30; color: #993C1D; background: #fdf4f0; }
+  .btn.incorrect:hover { background: #fde8e0; }
+  .btn.nav { background: #f5f4f0; }
+  .summary { text-align: center; padding: 2rem 1rem; background: #fff; border-radius: 12px; border: 1px solid #e0ddd6; }
+  .score-big { font-size: 56px; font-weight: 700; color: #1a1a1a; }
+  .score-sub { font-size: 15px; color: #6b6b6b; margin-top: 0.25rem; margin-bottom: 1.5rem; }
+  .score-detail { font-size: 13px; color: #6b6b6b; margin-bottom: 1.5rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 1rem 0 1.5rem; }
+  .chip { font-size: 12px; padding: 4px 12px; border-radius: 20px; }
+  .scorm-status { position: fixed; bottom: 12px; right: 12px; font-size: 11px; color: #9b9790; background: #fff; border: 1px solid #e0ddd6; padding: 4px 10px; border-radius: 20px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Pathology Flashcards</h1>
+  <p class="subtitle">Necrosis · Inflammation · Wound Healing · Cell Adaptations · Carcinogenesis</p>
+  <div id="app"><div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div><div class="meta"><span class="tag" style="background:#FAECE7;color:#D85A30;border:1px solid #D85A3044;">Necrosis</span><span class="counter">1 / 18</span></div><div class="card" onclick="flip()"><div class="card-label">Question — click to reveal answer</div><div class="card-question">What type of necrosis occurs when neutrophils dominate and enzymatic digestion liquefies dead tissue — common in bacterial abscesses and brain infarcts?</div><div class="flip-hint">click to flip</div></div><div class="controls"><button class="btn nav" onclick="skip()">→ Skip</button></div></div>
+</div>
+<div class="scorm-status" id="scorm-status">LMS connected ✓</div>
+
+<script>
+// ── SCORM 1.2 API wrapper (robust multi-window search) ────────────
+var SCORM = {
+  api: null,
+  connected: false,
+
+  findAPI: function(win) {
+    var tries = 0;
+    while (win) {
+      if (tries++ > 12) break;
+      try {
+        if (win.API) return win.API;
+      } catch(e) {}
+      try {
+        if (win.parent && win.parent !== win) { win = win.parent; continue; }
+      } catch(e) {}
+      break;
+    }
+    // also try opener chain
+    try {
+      var op = window.opener;
+      var t = 0;
+      while (op && t++ < 7) {
+        if (op.API) return op.API;
+        op = op.opener;
+      }
+    } catch(e) {}
+    return null;
+  },
+
+  init: function() {
+    this.api = this.findAPI(window);
+    if (this.api) {
+      var result = this.api.LMSInitialize("");
+      // some LMSes return boolean true, others return string "true"
+      this.connected = (result === true || result === "true");
+    }
+    var el = document.getElementById('scorm-status');
+    if (el) el.textContent = this.connected ? 'LMS connected ✓' : 'Standalone mode';
+    return this.connected;
+  },
+
+  set: function(key, val) {
+    try { if (this.connected) this.api.LMSSetValue(key, String(val)); } catch(e) {}
+  },
+  get: function(key) {
+    try { return this.connected ? this.api.LMSGetValue(key) : ""; } catch(e) { return ""; }
+  },
+  commit: function() {
+    try { if (this.connected) this.api.LMSCommit(""); } catch(e) {}
+  },
+  finish: function() {
+    try { if (this.connected) this.api.LMSFinish(""); } catch(e) {}
+  }
+};
+
+// Initialise — if API not ready yet, retry once after 500ms
+if (!SCORM.init()) {
+  setTimeout(function() {
+    SCORM.init();
+    if (SCORM.connected) {
+      SCORM.set("cmi.core.lesson_status", "incomplete");
+      SCORM.commit();
+    }
+  }, 500);
+} else {
+  SCORM.set("cmi.core.lesson_status", "incomplete");
+  SCORM.commit();
+}
+
+// ── Flashcard data ─────────────────────────────────────────────────
+var cards = [
+  { topic:"Necrosis", color:"#D85A30", bg:"#FAECE7",
+    q:"What type of necrosis occurs when neutrophils dominate and enzymatic digestion liquefies dead tissue — common in bacterial abscesses and brain infarcts?",
+    a:"<b>Liquefactive necrosis.</b> Neutrophil enzymes (proteases) digest the tissue into liquid pus. This is the hallmark of bacterial abscesses and CNS infarcts, where the brain liquefies due to its high lipid and water content." },
+  { topic:"Necrosis", color:"#D85A30", bg:"#FAECE7",
+    q:"Dry gangrene vs. wet gangrene — what is the key pathological difference, and which gross appearance does dry gangrene produce?",
+    a:"<b>Dry gangrene</b> = coagulative necrosis from ischemia without infection → shrunken, mummified, black tissue. <b>Wet gangrene</b> = superimposed bacterial infection → liquefactive changes, swelling, foul smell, and gas bubbles." },
+  { topic:"Necrosis", color:"#D85A30", bg:"#FAECE7",
+    q:"What type of necrosis is seen in the pancreas when activated lipases break down adipocytes, and what does it look like grossly?",
+    a:"<b>Fat necrosis.</b> Released lipases saponify fat, producing chalky-white calcium deposits (calcium soaps). This is the classic finding in acute pancreatitis and trauma to adipose tissue." },
+  { topic:"Necrosis", color:"#D85A30", bg:"#FAECE7",
+    q:"Caseous necrosis appears 'cheese-like' grossly. In what disease is it classically seen, and what do you see microscopically?",
+    a:"<b>Tuberculosis</b> (and some fungal infections). Microscopically: amorphous, acellular granular debris surrounded by a <b>granuloma</b> (epithelioid macrophages + Langhans giant cells + lymphocytes). Architecture is completely destroyed." },
+  { topic:"Necrosis", color:"#D85A30", bg:"#FAECE7",
+    q:"Coagulative necrosis preserves cell outlines but loses nuclear detail. What are the three stages of nuclear death, and which organ is the key exception to coagulative necrosis after ischemia?",
+    a:"Nuclear stages: <b>Pyknosis</b> (shrinkage + dark condensation) → <b>Karyorrhexis</b> (fragmentation) → <b>Karyolysis</b> (dissolution by DNase). Exception: the <b>brain</b> undergoes liquefactive necrosis after ischemia due to its high lipid/water content." },
+  { topic:"Cell Adaptations", color:"#185FA5", bg:"#E6F1FB",
+    q:"Distinguish hyperplasia from hypertrophy. Which process explains an enlarged heart in chronic hypertension, and why can't the heart simply use the other process?",
+    a:"<b>Hypertrophy</b> = increased cell size (no new cells). <b>Hyperplasia</b> = increased cell number. The heart enlarges by <b>hypertrophy</b> because cardiomyocytes are <b>permanent (non-dividing) cells</b> — they cannot undergo hyperplasia." },
+  { topic:"Cell Adaptations", color:"#185FA5", bg:"#E6F1FB",
+    q:"What is lipofuscin, in which cells does it accumulate, and what cardiac condition is associated with its excess?",
+    a:"<b>Lipofuscin</b> = golden-brown 'wear-and-tear' pigment of oxidized lipid-protein complexes. Accumulates in post-mitotic cells (cardiac myocytes, neurons) with aging. Excess → <b>brown atrophy</b> of the heart: small, firm, dark-brown heart in elderly or cachectic patients." },
+  { topic:"Apoptosis", color:"#534AB7", bg:"#EEEDFE",
+    q:"Why does necrosis trigger inflammation while apoptosis does not, even though both result in cell death?",
+    a:"<b>Necrosis:</b> cell membrane ruptures → DAMPs (damage-associated molecular patterns) leak into the interstitium → activate macrophages → acute inflammation. <b>Apoptosis:</b> membrane stays intact → apoptotic bodies packaged neatly → phagocytosed silently. No DAMPs = no inflammation." },
+  { topic:"Inflammation", color:"#3B6D11", bg:"#EAF3DE",
+    q:"List the steps of leukocyte recruitment from blood to tissue in order, and explain what 'margination' specifically means.",
+    a:"1. <b>Margination</b> — WBCs move to vessel periphery as flow slows (RBCs push them out). 2. <b>Rolling</b> — loose selectin-mediated adhesion. 3. <b>Adhesion</b> — integrin–ICAM binding. 4. <b>Transmigration</b> — squeeze through endothelium. 5. <b>Chemotaxis</b> — directed migration toward C5a, IL-8, LTB4." },
+  { topic:"Inflammation", color:"#3B6D11", bg:"#EAF3DE",
+    q:"What cells characterize granulomatous inflammation, and what is the difference between a Langhans giant cell and a Langerhans cell?",
+    a:"<b>Granuloma:</b> epithelioid macrophages + <b>Langhans giant cells</b> (fused macrophages, nuclei in horseshoe/peripheral pattern) + lymphocytes. <b>Langhans</b> = macrophage giant cell in granulomas. <b>Langerhans</b> = dendritic antigen-presenting cell of the skin. Completely different origin and function." },
+  { topic:"Inflammation", color:"#3B6D11", bg:"#EAF3DE",
+    q:"What is the dominant inflammatory cell in allergic rhinitis, and how does it differ from the cell that initiates the IgE-mediated reaction?",
+    a:"<b>Eosinophils</b> dominate the chronic allergic response — they cause tissue damage via major basic protein and cationic proteins. <b>Mast cells</b> (and basophils) initiate the reaction via IgE-mediated degranulation (histamine, heparin) but eosinophil recruitment drives ongoing pathology." },
+  { topic:"Outcomes of Inflammation", color:"#854F0B", bg:"#FAEEDA",
+    q:"Name four possible outcomes of acute inflammation and give a brief example of each.",
+    a:"1. <b>Resolution</b> — complete restoration (lobar pneumonia). 2. <b>Abscess</b> — walled-off pus (appendicular abscess). 3. <b>Fibrosis</b> — irreplaceable cells replaced by collagen (MI scar). 4. <b>Fistula</b> — epithelium-lined tract between two surfaces (enterocutaneous fistula). 5. <b>Chronic inflammation</b> if stimulus persists." },
+  { topic:"Wound Healing", color:"#993056", bg:"#FBEAF0",
+    q:"What is wound dehiscence, when does it typically occur post-operatively, and what are the main risk factors?",
+    a:"<b>Dehiscence</b> = reopening of a closed wound, typically around day 10 when sutures are removed before adequate collagen tensile strength develops. Risk factors: malnutrition (vitamin C deficiency impairs collagen synthesis), diabetes, obesity, corticosteroids, infection, and poor surgical technique." },
+  { topic:"Wound Healing", color:"#993056", bg:"#FBEAF0",
+    q:"Keloid vs. hypertrophic scar — how do they differ, and which one recurs after surgical excision?",
+    a:"Both = excess collagen. <b>Hypertrophic scar:</b> stays within wound margins, may regress, low recurrence. <b>Keloid:</b> grows beyond original wound margins, does not regress, <b>high recurrence after excision</b>, more common in darkly pigmented individuals." },
+  { topic:"Carcinogenesis", color:"#3C3489", bg:"#EEEDFE",
+    q:"What is the difference between a chemical carcinogen acting as an initiator vs. a promoter? Give an example of each.",
+    a:"<b>Initiator:</b> causes irreversible DNA mutation (e.g., aflatoxin B1 → TP53/KRAS mutation). <b>Promoter:</b> does not directly mutate DNA but drives clonal expansion of initiated cells (e.g., unopposed estrogen → endometrial proliferation). Promoters alone cannot cause cancer." },
+  { topic:"Carcinogenesis", color:"#3C3489", bg:"#EEEDFE",
+    q:"What is the normal function of p53, and how does its mutation contribute to cancer?",
+    a:"Normal p53: detects DNA damage → arrests cell cycle at G1/S (via p21) → allows repair, or triggers apoptosis if damage is irreparable. <b>Mutant p53:</b> bypass of cell cycle arrest → continued division with damaged DNA → accumulation of further mutations → malignant transformation." },
+  { topic:"Tumors", color:"#0F6E56", bg:"#E1F5EE",
+    q:"A mature ovarian teratoma contains skin, hair, sebaceous glands, and respiratory epithelium. What does this tell you about cell of origin and malignant potential?",
+    a:"Teratomas arise from <b>pluripotent germ cells</b>. A <b>mature teratoma</b> contains fully differentiated tissue from all three germ layers (ectoderm, mesoderm, endoderm) → <b>benign</b> in females. An <b>immature teratoma</b> contains embryonic tissue → malignant potential." },
+  { topic:"Tumors", color:"#0F6E56", bg:"#E1F5EE",
+    q:"What is the most common route by which colorectal carcinoma spreads to regional nodes, and what is the significance of inguinal lymph node involvement?",
+    a:"Colorectal cancer spreads primarily via <b>lymphatics</b> to mesenteric then para-aortic nodes. <b>Inguinal involvement</b> is NOT the primary drainage of the colon — it suggests very advanced disease or a primary tumor in the <b>anal canal below the dentate line</b>, which drains to inguinal nodes." }
+];
+
+var current = 0, flipped = false, results = [];
+
+function tagStyle(c) { return 'background:'+c.bg+';color:'+c.color+';border:1px solid '+c.color+'44;'; }
+
+function reportToScorm() {
+  var correct = results.filter(function(r){ return r; }).length;
+  var score = Math.round((correct / cards.length) * 100);
+  var completed = results.length >= cards.length;
+  SCORM.set("cmi.core.score.raw", score);
+  SCORM.set("cmi.core.score.min", "0");
+  SCORM.set("cmi.core.score.max", "100");
+  SCORM.set("cmi.core.session_time", "00:10:00");
+  if (completed) {
+    SCORM.set("cmi.core.lesson_status", score >= 70 ? "passed" : "failed");
+  }
+  SCORM.commit();
+}
+
+function render() {
+  var app = document.getElementById('app');
+  if (current >= cards.length) {
+    var correct = results.filter(function(r){ return r; }).length;
+    var pct = Math.round((correct / cards.length) * 100);
+    reportToScorm();
+    SCORM.finish();
+    app.innerHTML = '<div class="summary">'
+      + '<div class="score-big">'+pct+'%</div>'
+      + '<div class="score-sub">'+correct+' of '+cards.length+' cards correct</div>'
+      + '<div class="score-detail">'+(pct>=70?'✓ Passed — score reported to your LMS':'✗ Below 70% — try again to improve your score')+'</div>'
+      + '<div class="chips">'
+      + cards.map(function(c,i){ return '<span class="chip" style="background:'+(results[i]?'#E1F5EE':'#FAECE7')+';color:'+(results[i]?'#0F6E56':'#993C1D')+';border:1px solid '+(results[i]?'#1D9E7566':'#D85A3066')+'">'+(results[i]?'✓':'✗')+' '+c.topic+'</span>'; }).join('')
+      + '</div>'
+      + '<div class="controls" style="justify-content:center">'
+      + '<button class="btn nav" onclick="restart()" style="max-width:160px">↺ Restart</button>'
+      + '</div></div>';
+    return;
+  }
+  var card = cards[current];
+  var pct = Math.round((current / cards.length) * 100);
+  app.innerHTML = '<div class="progress-bar"><div class="progress-fill" style="width:'+pct+'%"></div></div>'
+    + '<div class="meta"><span class="tag" style="'+tagStyle(card)+'">'+card.topic+'</span><span class="counter">'+(current+1)+' / '+cards.length+'</span></div>'
+    + '<div class="card" onclick="flip()">'
+    + '<div class="card-label">'+(flipped ? 'Answer' : 'Question — click to reveal answer')+'</div>'
+    + '<div class="card-question">'+card.q+'</div>'
+    + (flipped ? '<div class="card-answer">'+card.a+'</div>' : '<div class="flip-hint">click to flip</div>')
+    + '</div>'
+    + (flipped
+      ? '<div class="controls"><button class="btn incorrect" onclick="mark(false)">✗ Didn\'t know</button><button class="btn correct" onclick="mark(true)">✓ Got it</button></div>'
+      : '<div class="controls"><button class="btn nav" onclick="skip()">→ Skip</button></div>');
+}
+
+function flip() { flipped = true; render(); }
+function skip() { results.push(false); current++; flipped = false; reportToScorm(); render(); }
+function mark(val) { results.push(val); current++; flipped = false; reportToScorm(); render(); }
+function restart() { current = 0; flipped = false; results = []; SCORM.set("cmi.core.lesson_status","incomplete"); SCORM.commit(); render(); }
+
+render();
+
+window.addEventListener('beforeunload', function() { SCORM.finish(); });
+</script>
+
+
+</body></html>
